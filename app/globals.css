@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri&display=swap');
+@import 'react-day-picker/dist/style.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 220 28% 5%;
+  --foreground: 210 22% 96%;
+  --card: 220 24% 10%;
+  --card-foreground: 210 20% 96%;
+  --popover: 220 24% 9%;
+  --popover-foreground: 210 20% 96%;
+  --primary: 168 80% 42%;
+  --primary-foreground: 210 20% 98%;
+  --secondary: 220 18% 14%;
+  --secondary-foreground: 210 20% 96%;
+  --muted: 220 18% 12%;
+  --muted-foreground: 218 12% 66%;
+  --accent: 220 18% 13%;
+  --accent-foreground: 210 20% 96%;
+  --destructive: 4 90% 58%;
+  --destructive-foreground: 210 20% 98%;
+  --border: 220 16% 18%;
+  --input: 220 16% 18%;
+  --ring: 168 80% 42%;
+  --radius: 1.15rem;
+
+  /* Semantic surfaces */
+  --surface: 220 22% 12%;
+  --surface-border: 220 16% 20%;
+  --surface-border-hover: 220 16% 24%;
+
+  /* Semantic accents - More professional colors */
+  --recovery: 142 76% 36%; /* More professional green */
+  --strain: 38 92% 50%;    /* More professional orange */
+  --critical: 0 84% 60%;    /* More professional red */
+  --sleep: 235 60% 65%;    /* More professional blue */
+  --activity: 22 88% 56%;   /* Maintained */
+  --oxygen: 188 72% 48%;   /* Maintained */
+
+  /* Metric identity colors - More professional */
+  --metric-hr: 346 70% 56%;
+  --metric-steps: 28 74% 56%;
+  --metric-sleep: 235 66% 70%;
+  --metric-hrv: 162 60% 46%;
+  --metric-spo2: 188 70% 50%;
+  --metric-temp: 38 72% 52%;
+  --metric-pain: 4 68% 56%;
+
+  /* Professional spacing scale */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  
+  /* Professional typography scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8rem;
+  --text-base: 0.9rem;
+  --text-lg: 1rem;
+  --text-xl: 1.125rem;
+  --text-2xl: 1.25rem;
+  --text-3xl: 1.5rem;
+  --text-4xl: 2rem;
+  
+  /* Animation timing */
+  --animation-ease-in-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --animation-duration-fast: 0.2s;
+  --animation-duration-normal: 0.3s;
+  --animation-duration-slow: 0.5s;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(800px 420px at 12% -10%, rgba(38, 140, 160, 0.18), transparent 65%),
+      radial-gradient(700px 360px at 88% -20%, rgba(80, 120, 200, 0.16), transparent 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+    color-scheme: dark;
+    transition: background-color var(--animation-duration-normal) var(--animation-ease-in-out);
+  }
+
+  .font-arabic {
+    font-family: 'Amiri', serif;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  .metric-card {
+    @apply relative overflow-hidden rounded-xl border transition-all duration-200;
+    border-color: hsl(var(--border));
+    background-color: hsl(var(--card));
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-lg);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .metric-card:hover {
+    border-color: hsl(var(--surface-border-hover));
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  .card-surface {
+    background-color: hsl(var(--card));
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
+  }
+
+  .badge-health {
+    @apply px-2.5 py-1 rounded-full text-xs font-medium tracking-normal border-none;
+  }
+
+  .section-header {
+    @apply flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between;
+  }
+
+  .card-header {
+    @apply border-b border-[hsl(var(--border))] px-5 pb-4 pt-5;
+  }
+
+  .card-header.horizontal {
+    @apply flex items-center justify-between gap-4;
+  }
+
+  .section-kicker {
+    @apply text-xs font-semibold uppercase tracking-[0.15em] text-foreground/50;
+  }
+
+  .section-title {
+    @apply text-2xl font-semibold tracking-[-0.02em] leading-[1.2] text-foreground;
+    font-family: var(--font-display);
+  }
+
+  .section-title-sm {
+    @apply text-sm font-semibold uppercase tracking-[0.15em] text-foreground/60;
+    font-family: var(--font-display);
+  }
+
+  .section-subtitle {
+    @apply text-sm font-normal text-foreground/60 leading-[1.6];
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+  
+  .dashboard-container {
+    @apply mx-auto w-full max-w-[1400px] px-4 pb-10 pt-6 sm:px-6;
+  }
+  
+  .dashboard-header {
+    @apply sticky top-0 z-50 border-b border-[hsl(var(--border))] bg-[hsl(var(--background)/0.9)] backdrop-blur-xl;
+  }
+  
+  .dashboard-main {
+    @apply flex-1 min-h-0 flex-col bg-background;
+  }
+  
+  .dashboard-content {
+    @apply flex min-h-0 flex-col;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .metric-value {
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-display);
+  }
+
+  .chart-card {
+    @apply relative overflow-hidden rounded-xl border;
+    border-color: hsl(var(--border));
+    background-color: hsl(var(--card));
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
+    box-shadow: var(--shadow-md);
+    min-height: 200px;
+    padding: var(--spacing-lg);
+  }
+
+  .section-divider {
+    height: 1px;
+    background-color: hsl(var(--foreground) / 0.1);
+  }
+  
+  .prose-dashboard {
+    @apply max-w-none;
+  }
+  
+  .prose-dashboard :where(p):not(:where([class~="not-prose"] *)) {
+    @apply text-base leading-relaxed;
+  }
+  
+  .prose-dashboard :where(h1, h2, h3):not(:where([class~="not-prose"] *)) {
+    @apply font-semibold text-foreground;
+  }
+  
+  .prose-dashboard :where(h2):not(:where([class~="not-prose"] *)) {
+    @apply text-xl mt-6 mb-4;
+  }
+  
+  .prose-dashboard :where(h3):not(:where([class~="not-prose"] *)) {
+    @apply text-lg mt-4 mb-3;
+  }
+  
+  .prose-dashboard :where(ul, ol):not(:where([class~="not-prose"] *)) {
+    @apply pl-5 space-y-2;
+  }
+  
+  .prose-dashboard :where(li):not(:where([class~="not-prose"] *)) {
+    @apply leading-relaxed;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Day Picker Overrides */
+.rdp {
+  --rdp-accent-color: hsl(var(--primary));
+  --rdp-background-color: rgba(0, 122, 255, 0.1);
+}
+
+.rdp .rdp-day_selected,
+.rdp .rdp-day_selected:focus-visible,
+.rdp .rdp-day_selected:hover {
+  background-color: hsl(var(--primary));
+  color: white;
+}
+
+.rdp .rdp-day_today {
+  color: hsl(var(--primary));
+}
+
+/* Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-[hsl(var(--border))] rounded-full;
+}
